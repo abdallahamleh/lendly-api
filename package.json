@@ -1,0 +1,61 @@
+{
+  "name": "lendly-api",
+  "version": "1.0.2",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc",
+    "start": "node dist/index.js",
+    "migrate": "node dist/db/migrate.js",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.spec.json",
+    "test": "npm run typecheck && vitest run",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint src",
+    "format": "prettier --write src",
+    "format:check": "prettier --check src"
+  },
+  "author": "Abdallah Amleh",
+  "license": "MIT",
+  "description": "REST API and deadline job of Lendly, a peer-to-peer tool rental platform (proof of concept).",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@azure/storage-blob": "^12.34.0",
+    "@node-rs/argon2": "^2.2.2",
+    "cookie": "^2.0.2",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "drizzle-orm": "^0.45.4",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "fast-xml-parser": "^5.12.1",
+    "google-auth-library": "^11.3.4",
+    "helmet": "^8.3.0",
+    "jose": "^6.2.18",
+    "multer": "^2.5.0",
+    "postgres": "^3.4.10",
+    "resend": "^6.41.0",
+    "stripe": "^22.6.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^26.6.11",
+    "@types/supertest": "^7.2.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "prettier": "^3.10.1",
+    "supertest": "7.2.2",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

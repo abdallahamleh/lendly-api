@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: devpassword
+      POSTGRES_DB: lendly
+    ports:
+      - "5433:5432"
+    volumes:
+      - lendly-postgres-data:/var/lib/postgresql/data
+    # Local development and tests only: durability is switched off because every
+    # test run truncates the tables, and fsync is slow on Docker Desktop for macOS.
+    # Never use these flags for a database that holds real data.
+    command:
+      - "-c"
+      - "fsync=off"
+      - "-c"
+      - "synchronous_commit=off"
+      - "-c"
+      - "full_page_writes=off"
+
+volumes:
+  lendly-postgres-data:

@@ -1,0 +1,1 @@
+ALTER TABLE "bookings" ADD COLUMN "handover_tapped_by" text;

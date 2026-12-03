@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+uploads/
+coverage/
+
+public/
+.deploy/
+deploy.zip

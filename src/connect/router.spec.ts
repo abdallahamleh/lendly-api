@@ -7,7 +7,7 @@ import { users } from "../db/schema.js";
 import { registerAsLender, registerAsClient } from "../test-helpers/items.js";
 import { FakePaymentProvider } from "../payments/fake-payment-provider.js";
 
-// registerAsLender pre-enables payouts (Step 6 of task 3) so most other spec
+// registerAsLender pre-enables payouts so most other spec
 // files don't have to think about Connect. These tests are specifically about
 // the not-yet-connected state, so reset the flags it sets before each case.
 async function resetPayouts(email: string): Promise<void> {
